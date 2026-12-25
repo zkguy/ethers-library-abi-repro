@@ -8,3 +8,9 @@ library Probe {
         return address(example);
     }
 }
+
+contract Consumer {
+    constructor() {
+        require(Probe.unwrap(IExample(address(this))) == address(this));
+    }
+}
